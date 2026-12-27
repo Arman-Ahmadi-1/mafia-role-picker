@@ -1,1 +1,118 @@
-# mafia-role-picker
+# 🎭 Mafia Role Picker · تقسیم نقش مافیا
+
+A mobile web app for dealing out secret roles in **Mafia**, the social deduction game that is a staple of Persian game nights. It replaces the physical deck of role cards: the narrator builds the deck on one phone, then hands it to each player in turn to draw a random role.
+
+**▶ Open the app:** https://arman-ahmadi-1.github.io/mafia-role-picker/
+
+The interface is in Persian (right-to-left) and is made for phone screens.
+
+---
+
+## Why
+
+Our group plays with around 10 people, and we used to assign roles with printed cards. The cards needed shuffling, could be marked or mixed up, and had to be re-sorted for every scenario. This app does the same job with one phone, and every deal comes from a fresh random shuffle.
+
+## How a game night works
+
+1. **The narrator builds the deck.** Before the game, the narrator (also called the *god* or game runner) taps the roles they want. Tap a role once for each copy: three taps on *Simple Citizen* adds three simple citizens. The app shows the deck by team, with counts per role and for each team, plus the total player count.
+2. **Night falls.** All players put on their masks.
+3. **Shuffle and start.** The narrator taps **بر زدن و شروع بازی** (*Shuffle and start*). The deck is shuffled at random.
+4. **Each player draws a role.** The narrator holds the phone in front of each player in turn. The player taps the big **نمایش نقش من** (*Show my role*) button and sees their role on a red (Mafia) or blue (Citizen) card.
+5. **Hide and pass.** The narrator taps **مخفی کن و نفر بعدی** (*Hide and next*) so the role is hidden before the next player. A counter at the top shows how many players have drawn so far (for example, *player 4 of 10*).
+6. When the last player has seen their role, the app says that all roles are dealt and returns to the setup screen.
+
+## Features
+
+- **Build any deck.** Choose any mix and number of roles, so you can play any scenario or your own house rules.
+- **Fair shuffle.** Roles are shuffled with the Fisher–Yates algorithm before each game.
+- **Live deck summary.** Shows counts per role, per team and in total as you build.
+- **Undo and clear.** Remove the last role added, or empty the deck and start over.
+- **One role at a time.** Only one role is on screen, and only after the player taps.
+- **Team colours.** Mafia roles show on a red card and Citizen roles on a blue card.
+- **Restart guard.** *Start over* asks for confirmation first, so a game can't be reset by accident.
+- **No install and no account.** It is one static HTML file. Nothing is stored or sent anywhere.
+
+## Supported scenarios
+
+The roles in the app cover these popular scenarios:
+
+| Persian | English |
+|---|---|
+| بازپرس | Investigator |
+| نماینده | Representative |
+| کاپو | Capo |
+| تکاور | Commando |
+| دادستان | Prosecutor |
+
+## Roles
+
+### Citizen team · تیم شهروند
+
+| Persian | English |
+|---|---|
+| شهروند ساده | Simple Citizen |
+| زره‌ساز | Armorsmith |
+| کارآگاه | Detective |
+| عطار | Herbalist |
+| وارث | Heir |
+| کدخدا | Village Chief |
+| مظنون | Suspect |
+| بازپرس | Investigator |
+| محقق | Researcher |
+| دکتر | Doctor |
+| روئین‌تن | Invulnerable |
+| تک‌تیرانداز | Sniper |
+| نگهبان | Guard |
+| تکاور | Commando |
+| تفنگ‌دار | Gunner |
+| مین‌گذار | Minelayer |
+| وکیل | Lawyer |
+| محافظ | Bodyguard |
+| راهنما | Guide |
+| پناه‌بان | Shelter Keeper |
+| دادستان | Prosecutor |
+
+### Mafia team · تیم مافیا
+
+| Persian | English |
+|---|---|
+| مافیا ساده | Simple Mafia |
+| دن مافیا | Don |
+| جادوگر | Sorcerer |
+| جلاد | Executioner |
+| خبرچین | Informant |
+| رئیس مافیا | Mafia Boss |
+| شیاد | Swindler |
+| ناتو | Trickster |
+| گروگان‌گیر | Hostage Taker |
+| هکر | Hacker |
+| یاغی | Outlaw |
+| تردست | Illusionist |
+| نابودگر | Destroyer |
+
+## Running it locally
+
+The app has no dependencies or build step. Clone the repo and open `index.html` in any browser:
+
+```bash
+git clone https://github.com/Arman-Ahmadi-1/mafia-role-picker.git
+cd mafia-role-picker
+open index.html   # macOS. On other systems, open the file in a browser.
+```
+
+**Tip:** to use it like an app on your phone, open the live link and choose *Add to Home Screen* from the browser's share menu.
+
+## Adding a role
+
+Every role is one button in `index.html`. Copy an existing line in the citizen or mafia list and change the name in both places:
+
+```html
+<button class="citizen-btn" onclick="addRole('نام نقش', 'citizen')">نام نقش</button>
+<button class="mafia-btn" onclick="addRole('نام نقش', 'mafia')">نام نقش</button>
+```
+
+The second argument to `addRole` sets the team: `'citizen'` or `'mafia'`. It controls which deck list the role is counted in and the colour of its card.
+
+## Built with
+
+Plain HTML, CSS and JavaScript in a single file, with no frameworks. Hosted on GitHub Pages.
