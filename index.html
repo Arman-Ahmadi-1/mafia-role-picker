@@ -2,16 +2,30 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>تقسیم نقش مافیا</title>
 
+  <link rel="preload" href="fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
   <style>
+    @font-face {
+      font-family: "Vazirmatn";
+      src: url("fonts/Vazirmatn-Variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
     body {
-      font-family: Tahoma, Arial, sans-serif;
-      padding: 20px;
+      font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+      padding: 14px 14px 0;
       max-width: 520px;
       margin: auto;
-      background: radial-gradient(circle at top, #2b0f0f, #050505 70%);
+      background: radial-gradient(circle at top, #2b0f0f, #050505 70%) fixed;
       color: white;
       direction: rtl;
     }
@@ -26,6 +40,7 @@
     }
 
     button {
+      font-family: inherit;
       font-size: 18px;
       padding: 13px;
       margin: 7px 0;
@@ -36,14 +51,9 @@
       font-weight: bold;
     }
 
-    .citizen-btn {
-      background: linear-gradient(135deg, #1f6feb, #0b3d91);
-      color: white;
-    }
-
-    .mafia-btn {
-      background: linear-gradient(135deg, #8b0000, #3b0000);
-      color: white;
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
     }
 
     .main-btn {
@@ -74,7 +84,7 @@
       font-size: 14px;
       padding: 10px;
       width: 60%;
-      margin: 45px auto 0 auto;
+      margin: 45px auto 20px auto;
       display: block;
       border-radius: 12px;
       border: 1px solid rgba(255,255,255,0.15);
@@ -83,13 +93,94 @@
 
     .card {
       background: rgba(255, 255, 255, 0.08);
-      padding: 18px;
+      padding: 16px 14px;
       border-radius: 18px;
       margin: 18px 0;
       box-shadow: 0 0 20px rgba(0,0,0,0.5);
       border: 1px solid rgba(255,255,255,0.12);
     }
 
+    /* Role picker grid */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 10px;
+      margin: 12px 0 22px;
+    }
+
+    @media (max-width: 340px) {
+      .role-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .role-tile {
+      position: relative;
+    }
+
+    .role-add {
+      height: 100%;
+      min-height: 54px;
+      margin: 0;
+      padding: 10px 4px;
+      font-size: 15px;
+      line-height: 1.5;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      color: white;
+    }
+
+    .role-tile.citizen .role-add {
+      background: linear-gradient(135deg, #1f6feb, #0b3d91);
+    }
+
+    .role-tile.mafia .role-add {
+      background: linear-gradient(135deg, #8b0000, #3b0000);
+    }
+
+    .role-tile.picked .role-add {
+      border-color: #ffd700;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+    }
+
+    .role-count,
+    .role-remove {
+      position: absolute;
+      top: -10px;
+      width: 28px;
+      height: 28px;
+      margin: 0;
+      padding: 0;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .role-tile.picked .role-count,
+    .role-tile.picked .role-remove {
+      display: flex;
+    }
+
+    .role-count {
+      inset-inline-start: -6px;
+      background: #ffd700;
+      color: #111;
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .role-remove {
+      inset-inline-end: -6px;
+      background: #1a1a1a;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.5);
+      font-size: 20px;
+    }
+
+    /* Deck summary */
     #citizen-deck-list,
     #mafia-deck-list {
       white-space: pre-line;
@@ -110,19 +201,50 @@
       opacity: 0.95;
     }
 
-    .total-count {
-      font-weight: bold;
-      font-size: 22px;
-      text-align: center;
-      color: #ffd700;
-    }
-
     .divider {
       border: none;
       border-top: 1px solid rgba(255,255,255,0.2);
       margin: 16px 0;
     }
 
+    .deck-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .deck-actions button {
+      font-size: 16px;
+    }
+
+    /* Bar pinned to the bottom of the setup screen */
+    .deck-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 10;
+      margin: 0 -14px;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(12, 5, 5, 0.94);
+      border-top: 1px solid rgba(255, 215, 0, 0.35);
+      box-shadow: 0 -8px 20px rgba(0,0,0,0.6);
+    }
+
+    .deck-bar-counts {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 0 4px 6px;
+    }
+
+    .deck-bar-counts .citizen-total { color: #4da3ff; }
+    .deck-bar-counts .mafia-total { color: #ff4d4d; }
+    .deck-bar-counts .grand-total { color: #ffd700; }
+
+    .deck-bar .danger-btn {
+      margin: 0;
+    }
+
+    /* Game screen */
     .role-card {
       min-height: 300px;
       border-radius: 24px;
@@ -173,6 +295,14 @@
       color: #f1c40f;
       margin-top: 10px;
     }
+
+    .end-card {
+      text-align: center;
+    }
+
+    .end-icon {
+      font-size: 56px;
+    }
   </style>
 </head>
 
@@ -184,46 +314,14 @@
     <div class="card">
       <h2>ساختن دک</h2>
       <p class="small-text">
-        نقش‌ها را اضافه کن. برای چندتا از یک نقش، همان دکمه را چند بار بزن.
+        روی هر نقش بزن تا به دک اضافه شود. برای چندتا از یک نقش، چند بار بزن. با دکمه − یکی کم کن.
       </p>
 
       <h3>تیم شهروند</h3>
-      <button class="citizen-btn" onclick="addRole('شهروند ساده', 'citizen')">شهروند ساده</button>
-      <button class="citizen-btn" onclick="addRole('زره‌ساز', 'citizen')">زره‌ساز</button>
-      <button class="citizen-btn" onclick="addRole('کارآگاه', 'citizen')">کارآگاه</button>
-      <button class="citizen-btn" onclick="addRole('عطار', 'citizen')">عطار</button>
-      <button class="citizen-btn" onclick="addRole('وارث', 'citizen')">وارث</button>
-      <button class="citizen-btn" onclick="addRole('کدخدا', 'citizen')">کدخدا</button>
-      <button class="citizen-btn" onclick="addRole('مظنون', 'citizen')">مظنون</button>
-      <button class="citizen-btn" onclick="addRole('بازپرس', 'citizen')">بازپرس</button>
-      <button class="citizen-btn" onclick="addRole('محقق', 'citizen')">محقق</button>
-      <button class="citizen-btn" onclick="addRole('دکتر', 'citizen')">دکتر</button>
-      <button class="citizen-btn" onclick="addRole('روئین‌تن', 'citizen')">روئین‌تن</button>
-      <button class="citizen-btn" onclick="addRole('تک‌تیرانداز', 'citizen')">تک‌تیرانداز</button>
-      <button class="citizen-btn" onclick="addRole('نگهبان', 'citizen')">نگهبان</button>
-      <button class="citizen-btn" onclick="addRole('تکاور', 'citizen')">تکاور</button>
-      <button class="citizen-btn" onclick="addRole('تفنگ‌دار', 'citizen')">تفنگ‌دار</button>
-      <button class="citizen-btn" onclick="addRole('مین‌گذار', 'citizen')">مین‌گذار</button>
-      <button class="citizen-btn" onclick="addRole('وکیل', 'citizen')">وکیل</button>
-      <button class="citizen-btn" onclick="addRole('محافظ', 'citizen')">محافظ</button>
-      <button class="citizen-btn" onclick="addRole('راهنما', 'citizen')">راهنما</button>
-      <button class="citizen-btn" onclick="addRole('پناه‌بان', 'citizen')">پناه‌بان</button>
-      <button class="citizen-btn" onclick="addRole('دادستان', 'citizen')">دادستان</button>
+      <div class="role-grid" id="citizen-grid"></div>
 
       <h3>تیم مافیا</h3>
-      <button class="mafia-btn" onclick="addRole('مافیا ساده', 'mafia')">مافیا ساده</button>
-      <button class="mafia-btn" onclick="addRole('دن مافیا', 'mafia')">دن مافیا</button>
-      <button class="mafia-btn" onclick="addRole('جادوگر', 'mafia')">جادوگر</button>
-      <button class="mafia-btn" onclick="addRole('جلاد', 'mafia')">جلاد</button>
-      <button class="mafia-btn" onclick="addRole('خبرچین', 'mafia')">خبرچین</button>
-      <button class="mafia-btn" onclick="addRole('رئیس مافیا', 'mafia')">رئیس مافیا</button>
-      <button class="mafia-btn" onclick="addRole('شیاد', 'mafia')">شیاد</button>
-      <button class="mafia-btn" onclick="addRole('ناتو', 'mafia')">ناتو</button>
-      <button class="mafia-btn" onclick="addRole('گروگان‌گیر', 'mafia')">گروگان‌گیر</button>
-      <button class="mafia-btn" onclick="addRole('هکر', 'mafia')">هکر</button>
-      <button class="mafia-btn" onclick="addRole('یاغی', 'mafia')">یاغی</button>
-      <button class="mafia-btn" onclick="addRole('تردست', 'mafia')">تردست</button>
-      <button class="mafia-btn" onclick="addRole('نابودگر', 'mafia')">نابودگر</button>
+      <div class="role-grid" id="mafia-grid"></div>
     </div>
 
     <div class="card">
@@ -241,181 +339,337 @@
 
       <hr class="divider">
 
-      <p id="deck-count" class="total-count">تعداد کل بازیکن‌ها: ۰</p>
+      <div class="deck-actions">
+        <button class="main-btn" id="undo-btn" onclick="undoRole()">برگرداندن آخرین نقش</button>
+        <button class="main-btn" id="clear-btn" onclick="clearDeck()">پاک کردن دک</button>
+      </div>
     </div>
 
-    <button class="main-btn" onclick="undoRole()">برگرداندن آخرین نقش</button>
-    <button class="main-btn" onclick="clearDeck()">پاک کردن دک</button>
-    <button class="danger-btn" onclick="startGame()">بر زدن و شروع بازی</button>
+    <div class="deck-bar">
+      <div class="deck-bar-counts">
+        <span class="citizen-total" id="bar-citizen">شهروند: ۰</span>
+        <span class="mafia-total" id="bar-mafia">مافیا: ۰</span>
+        <span class="grand-total" id="bar-total">کل بازیکن&zwnj;ها: ۰</span>
+      </div>
+      <button class="danger-btn" id="start-btn" onclick="startGame()">بر زدن و شروع بازی</button>
+    </div>
   </div>
 
-  <div id="game-screen" style="display:none;">
+  <div id="game-screen" hidden>
     <p class="progress" id="progress"></p>
 
     <div class="card" id="hidden-message">
       <p class="small-text">
-        بازیکن عزیز، وقتی آماده‌ای نقش خودت را ببینی، دکمه بزرگ زیر را بزن.
+        بازیکن عزیز، وقتی آماده&zwnj;ای نقش خودت را ببینی، دکمه بزرگ زیر را بزن.
       </p>
       <button class="reveal-btn" onclick="revealRole()">نمایش نقش من</button>
     </div>
 
-    <div id="role-message" style="display:none;">
+    <div id="role-message" hidden>
       <div id="role-card" class="role-card">
         <div class="role-icon" id="role-icon"></div>
         <div class="role-title" id="role-display"></div>
         <div class="role-team" id="role-team"></div>
       </div>
 
-      <button class="main-btn" onclick="hideAndNext()">مخفی کن و نفر بعدی</button>
+      <button class="main-btn" id="next-btn" onclick="hideAndNext()">مخفی کن و نفر بعدی</button>
     </div>
 
-    <button class="reset-btn" onclick="resetGame()">شروع دوباره</button>
+    <div class="card end-card" id="end-message" hidden>
+      <div class="end-icon">✅</div>
+      <h2>همه نقش&zwnj;ها تقسیم شدند</h2>
+      <p class="small-text">دک برای دست بعد نگه داشته شد.</p>
+      <button class="danger-btn" onclick="startGame()">بر زدن دوباره و دست بعد</button>
+      <button class="main-btn" onclick="backToSetup()">ویرایش دک</button>
+    </div>
+
+    <button class="reset-btn" id="cancel-btn" onclick="cancelGame()">لغو بازی و بازگشت به دک</button>
   </div>
 
 <script>
-  let deck = [];
-  let shuffledDeck = [];
-  let currentIndex = 0;
+  // All roles, in the order they appear on the setup screen.
+  // To add a role, add one line here: team is "citizen" or "mafia",
+  // and emoji is the picture shown on the player's role card.
+  const ROLES = [
+    { name: "شهروند ساده", team: "citizen", emoji: "🧑" },
+    { name: "زره\u200cساز", team: "citizen", emoji: "🛡️" },
+    { name: "کارآگاه", team: "citizen", emoji: "🕵️" },
+    { name: "عطار", team: "citizen", emoji: "🌿" },
+    { name: "وارث", team: "citizen", emoji: "📜" },
+    { name: "کدخدا", team: "citizen", emoji: "🏘️" },
+    { name: "مظنون", team: "citizen", emoji: "🤨" },
+    { name: "بازپرس", team: "citizen", emoji: "🔦" },
+    { name: "محقق", team: "citizen", emoji: "🔬" },
+    { name: "دکتر", team: "citizen", emoji: "🩺" },
+    { name: "روئین\u200cتن", team: "citizen", emoji: "💪" },
+    { name: "تک\u200cتیرانداز", team: "citizen", emoji: "🎯" },
+    { name: "نگهبان", team: "citizen", emoji: "💂" },
+    { name: "تکاور", team: "citizen", emoji: "🪖" },
+    { name: "تفنگ\u200cدار", team: "citizen", emoji: "🔫" },
+    { name: "مین\u200cگذار", team: "citizen", emoji: "💣" },
+    { name: "وکیل", team: "citizen", emoji: "💼" },
+    { name: "محافظ", team: "citizen", emoji: "🦺" },
+    { name: "راهنما", team: "citizen", emoji: "🧭" },
+    { name: "پناه\u200cبان", team: "citizen", emoji: "🏠" },
+    { name: "دادستان", team: "citizen", emoji: "⚖️" },
+
+    { name: "مافیا ساده", team: "mafia", emoji: "🕴️" },
+    { name: "دن مافیا", team: "mafia", emoji: "🎩" },
+    { name: "جادوگر", team: "mafia", emoji: "🧙" },
+    { name: "جلاد", team: "mafia", emoji: "🪓" },
+    { name: "خبرچین", team: "mafia", emoji: "👂" },
+    { name: "رئیس مافیا", team: "mafia", emoji: "🎩" },
+    { name: "شیاد", team: "mafia", emoji: "🃏" },
+    { name: "ناتو", team: "mafia", emoji: "🦊" },
+    { name: "گروگان\u200cگیر", team: "mafia", emoji: "⛓️" },
+    { name: "هکر", team: "mafia", emoji: "💻" },
+    { name: "یاغی", team: "mafia", emoji: "🏴" },
+    { name: "تردست", team: "mafia", emoji: "🪄" },
+    { name: "نابودگر", team: "mafia", emoji: "💥" },
+  ];
+
+  const ROLE_BY_NAME = Object.fromEntries(ROLES.map(role => [role.name, role]));
+  const STORAGE_KEY = "mafia-role-picker:v1";
+
+  let deck = [];        // role names, in the order they were added
+  let game = null;      // { order: [role names], index: number, finished: boolean }
+  let revealed = false; // is the current player's role on screen?
+  const tiles = {};     // role name -> its elements on the setup screen
+
+  const el = id => document.getElementById(id);
 
   function toPersianNumber(num) {
     return num.toString().replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
   }
 
-  function addRole(role, team) {
-    deck.push({ role: role, team: team });
+  // ---- Saving on this phone, so the deck and a game in progress survive a refresh ----
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ deck, game }));
+    } catch (e) {
+      // Private browsing or storage turned off: the app still works, it just won't remember.
+    }
+  }
+
+  function load() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!data) return;
+
+      if (Array.isArray(data.deck)) {
+        deck = data.deck.filter(name => ROLE_BY_NAME[name]);
+      }
+
+      const saved = data.game;
+      if (saved && Array.isArray(saved.order) && saved.order.length > 0 &&
+          saved.order.every(name => ROLE_BY_NAME[name])) {
+        const index = Number.isInteger(saved.index) ? saved.index : 0;
+        game = {
+          order: saved.order,
+          index: Math.min(Math.max(index, 0), saved.order.length - 1),
+          finished: saved.finished === true,
+        };
+      }
+    } catch (e) {
+      deck = [];
+      game = null;
+    }
+  }
+
+  // ---- Setup screen ----
+
+  function buildRoleGrids() {
+    for (const role of ROLES) {
+      const tile = document.createElement("div");
+      tile.className = `role-tile ${role.team}`;
+
+      const add = document.createElement("button");
+      add.type = "button";
+      add.className = "role-add";
+      add.textContent = role.name;
+      add.addEventListener("click", () => addRole(role.name));
+
+      const count = document.createElement("span");
+      count.className = "role-count";
+      count.setAttribute("aria-hidden", "true");
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "role-remove";
+      remove.textContent = "−";
+      remove.setAttribute("aria-label", `یکی از ${role.name} کم کن`);
+      remove.addEventListener("click", () => removeRole(role.name));
+
+      tile.append(add, count, remove);
+      el(role.team === "citizen" ? "citizen-grid" : "mafia-grid").append(tile);
+      tiles[role.name] = { tile, add, count };
+    }
+  }
+
+  function addRole(name) {
+    deck.push(name);
+    save();
+    updateDeck();
+  }
+
+  function removeRole(name) {
+    const index = deck.lastIndexOf(name);
+    if (index === -1) return;
+    deck.splice(index, 1);
+    save();
     updateDeck();
   }
 
   function undoRole() {
     deck.pop();
+    save();
     updateDeck();
   }
 
   function clearDeck() {
     deck = [];
+    save();
     updateDeck();
   }
 
   function updateDeck() {
-    const citizenRoles = deck.filter(item => item.team === "citizen");
-    const mafiaRoles = deck.filter(item => item.team === "mafia");
+    const counts = {};
+    deck.forEach(name => {
+      counts[name] = (counts[name] || 0) + 1;
+    });
 
-    function makeRoleText(roles) {
-      if (roles.length === 0) {
-        return "نقشی اضافه نشده.";
+    let citizenTotal = 0;
+    let mafiaTotal = 0;
+    let citizenText = "";
+    let mafiaText = "";
+
+    for (const role of ROLES) {
+      const n = counts[role.name] || 0;
+      const { tile, add, count } = tiles[role.name];
+
+      tile.classList.toggle("picked", n > 0);
+      count.textContent = toPersianNumber(n);
+      add.setAttribute("aria-label", n > 0 ? `${role.name}، ${toPersianNumber(n)} تا در دک` : role.name);
+
+      if (n === 0) continue;
+      const line = `${role.name}: ${toPersianNumber(n)}\n`;
+      if (role.team === "citizen") {
+        citizenTotal += n;
+        citizenText += line;
+      } else {
+        mafiaTotal += n;
+        mafiaText += line;
       }
-
-      const counts = {};
-      roles.forEach(item => {
-        counts[item.role] = (counts[item.role] || 0) + 1;
-      });
-
-      let text = "";
-      for (const role in counts) {
-        text += `${role}: ${toPersianNumber(counts[role])}\n`;
-      }
-
-      return text;
     }
 
-    document.getElementById("citizen-deck-list").innerText = makeRoleText(citizenRoles);
-    document.getElementById("mafia-deck-list").innerText = makeRoleText(mafiaRoles);
+    el("citizen-deck-list").innerText = citizenText || "نقشی اضافه نشده.";
+    el("mafia-deck-list").innerText = mafiaText || "نقشی اضافه نشده.";
+    el("citizen-count").innerText = `تعداد شهروندها: ${toPersianNumber(citizenTotal)}`;
+    el("mafia-count").innerText = `تعداد مافیاها: ${toPersianNumber(mafiaTotal)}`;
 
-    document.getElementById("citizen-count").innerText =
-      `تعداد شهروندها: ${toPersianNumber(citizenRoles.length)}`;
+    el("bar-citizen").innerText = `شهروند: ${toPersianNumber(citizenTotal)}`;
+    el("bar-mafia").innerText = `مافیا: ${toPersianNumber(mafiaTotal)}`;
+    el("bar-total").innerText = `کل بازیکن\u200cها: ${toPersianNumber(deck.length)}`;
 
-    document.getElementById("mafia-count").innerText =
-      `تعداد مافیاها: ${toPersianNumber(mafiaRoles.length)}`;
-
-    document.getElementById("deck-count").innerText =
-      `تعداد کل بازیکن‌ها: ${toPersianNumber(deck.length)}`;
+    el("start-btn").disabled = deck.length === 0;
+    el("undo-btn").disabled = deck.length === 0;
+    el("clear-btn").disabled = deck.length === 0;
   }
 
+  // ---- Dealing ----
+
   function startGame() {
-    if (deck.length === 0) {
-      alert("اول حداقل یک نقش اضافه کن.");
-      return;
-    }
+    if (deck.length === 0) return;
 
-    shuffledDeck = [...deck];
-
-    for (let i = shuffledDeck.length - 1; i > 0; i--) {
+    const order = [...deck];
+    for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [shuffledDeck[i], shuffledDeck[j]] = [shuffledDeck[j], shuffledDeck[i]];
+      [order[i], order[j]] = [order[j], order[i]];
     }
 
-    currentIndex = 0;
-
-    document.getElementById("setup-screen").style.display = "none";
-    document.getElementById("game-screen").style.display = "block";
-    document.getElementById("hidden-message").style.display = "block";
-    document.getElementById("role-message").style.display = "none";
-
-    updateProgress();
+    game = { order, index: 0, finished: false };
+    revealed = false;
+    save();
+    render();
+    window.scrollTo(0, 0);
   }
 
   function revealRole() {
-    const currentRole = shuffledDeck[currentIndex];
-
-    const roleCard = document.getElementById("role-card");
-    const roleIcon = document.getElementById("role-icon");
-    const roleDisplay = document.getElementById("role-display");
-    const roleTeam = document.getElementById("role-team");
-
-    roleDisplay.innerText = currentRole.role;
-
-    if (currentRole.team === "mafia") {
-      roleCard.className = "role-card role-card-mafia";
-      roleIcon.innerText = "💀 🔫";
-      roleTeam.innerText = "تیم مافیا";
-    } else {
-      roleCard.className = "role-card role-card-citizen";
-      roleIcon.innerText = "🛡️ 🏠";
-      roleTeam.innerText = "تیم شهروند";
-    }
-
-    document.getElementById("hidden-message").style.display = "none";
-    document.getElementById("role-message").style.display = "block";
+    revealed = true;
+    render();
   }
 
   function hideAndNext() {
-    currentIndex++;
+    revealed = false;
 
-    if (currentIndex >= shuffledDeck.length) {
-      alert("همه نقش‌ها تقسیم شدند.");
-      resetGame();
-      return;
+    if (game.index >= game.order.length - 1) {
+      game.finished = true;
+    } else {
+      game.index++;
     }
 
-    document.getElementById("hidden-message").style.display = "block";
-    document.getElementById("role-message").style.display = "none";
-
-    updateProgress();
+    save();
+    render();
   }
 
-  function updateProgress() {
-    document.getElementById("progress").innerText =
-      `بازیکن ${toPersianNumber(currentIndex + 1)} از ${toPersianNumber(shuffledDeck.length)}`;
+  function cancelGame() {
+    const confirmCancel = confirm("بازی لغو شود و به صفحه ساختن دک برگردی؟ دک نگه داشته می\u200cشود.");
+    if (!confirmCancel) return;
+    backToSetup();
   }
 
-  function resetGame() {
-    const confirmReset = confirm("آیا مطمئنی می‌خواهی بازی را از اول شروع کنی؟");
+  function backToSetup() {
+    game = null;
+    revealed = false;
+    save();
+    render();
+    window.scrollTo(0, 0);
+  }
 
-    if (!confirmReset) {
-      return;
-    }
+  // ---- Drawing the current screen ----
 
-    deck = [];
-    shuffledDeck = [];
-    currentIndex = 0;
-
-    document.getElementById("setup-screen").style.display = "block";
-    document.getElementById("game-screen").style.display = "none";
-    document.getElementById("hidden-message").style.display = "block";
-    document.getElementById("role-message").style.display = "none";
-
+  function render() {
+    const inGame = game !== null;
+    el("setup-screen").hidden = inGame;
+    el("game-screen").hidden = !inGame;
     updateDeck();
+
+    if (!inGame) return;
+
+    const done = game.finished;
+    el("progress").hidden = done;
+    el("hidden-message").hidden = done || revealed;
+    el("role-message").hidden = done || !revealed;
+    el("end-message").hidden = !done;
+    el("cancel-btn").hidden = done;
+
+    if (done) return;
+
+    el("progress").innerText =
+      `بازیکن ${toPersianNumber(game.index + 1)} از ${toPersianNumber(game.order.length)}`;
+
+    const isLast = game.index === game.order.length - 1;
+    el("next-btn").innerText = isLast ? "مخفی کن و پایان" : "مخفی کن و نفر بعدی";
+
+    if (revealed) {
+      const role = ROLE_BY_NAME[game.order[game.index]];
+      el("role-display").innerText = role.name;
+      el("role-icon").innerText = role.emoji;
+
+      if (role.team === "mafia") {
+        el("role-card").className = "role-card role-card-mafia";
+        el("role-team").innerText = "تیم مافیا";
+      } else {
+        el("role-card").className = "role-card role-card-citizen";
+        el("role-team").innerText = "تیم شهروند";
+      }
+    }
   }
+
+  load();
+  buildRoleGrids();
+  render();
 </script>
 
 </body>
