@@ -14,12 +14,14 @@ Our group plays with around 10 people, and we used to assign roles with printed 
 
 ## How a game night works
 
-1. **The narrator builds the deck.** Before the game, the narrator (also called the *god* or game runner) taps the roles they want. Tap a role once for each copy: three taps on *Simple Citizen* adds three simple citizens. Each role shows how many copies are in the deck, and its **−** button removes one. A bar pinned to the bottom of the screen always shows the citizen, mafia and total counts, next to the start button.
-2. **Night falls.** All players put on their masks.
-3. **Shuffle and start.** The narrator taps **بر زدن و شروع بازی** (*Shuffle and start*). The deck is shuffled at random.
-4. **Each player draws a role.** The narrator holds the phone in front of each player in turn. The player taps the big **نمایش نقش من** (*Show my role*) button and sees their role on a red (Mafia) or blue (Citizen) card.
-5. **Hide and pass.** The narrator taps **مخفی کن و نفر بعدی** (*Hide and next*) so the role is hidden before the next player. A counter at the top shows how many players have drawn so far (for example, *player 4 of 10*).
-6. When the last player has seen their role, the app says that all roles are dealt. The narrator can reshuffle the same deck for the next hand in one tap, or go back and edit the deck.
+1. **The narrator picks a mode.** When the app opens, it asks whether to play **با اسم بازیکن‌ها** (*with player names*) or **بدون اسم** (*without names*). Without names, the app works as it always has: each player taps a button to see their role, and there is no names list at the end. The mode can be changed later from the top of the deck screen.
+2. **The narrator builds the deck.** Before the game, the narrator (also called the *god* or game runner) taps the roles they want. Tap a role once for each copy: three taps on *Simple Citizen* adds three simple citizens. Each role shows how many copies are in the deck, and its **−** button removes one. A bar pinned to the bottom of the screen always shows the citizen, mafia and total counts, next to the start button.
+3. **The narrator enters the players' names** (with names only). After tapping **شروع بازی** (*Start game*), the narrator types one name per role, in seating order. The names are remembered on the phone for the next hand.
+4. **Night falls.** All players put on their masks. The deck is shuffled at random.
+5. **Each player draws a role.** With names, the app shows the next player's name, and the narrator holds the phone in front of that player, who taps the card back. Without names, the narrator goes around the circle and each player taps **نمایش نقش من** (*Show my role*). Either way, the player sees their role and its emoji on a red (Mafia) or blue (Citizen) card.
+6. **Hide and pass.** The narrator taps **مخفی کن و نفر بعدی** (*Hide and next*) so the role is hidden before the next player. A counter at the top shows how many players have drawn so far (for example, *player 4 of 10*).
+7. **The narrator gets the list** (with names only). When the last player has seen their role, the app says that all roles are dealt. The narrator taps **فهرست نقش‌ها** (*List of roles*) and confirms, to see who got which role. The list can be copied or shared, for example into Notes or Telegram. It stays in the app until the next deal ends.
+8. **Next hand.** The narrator can reshuffle the same deck and names in one tap, or go back and edit the deck.
 
 ## Features
 
@@ -28,12 +30,15 @@ Our group plays with around 10 people, and we used to assign roles with printed 
 - **Compact role grid.** All roles fit on about two phone screens, each with its count and a **−** button to remove one copy.
 - **Live deck summary.** A bar pinned to the bottom shows the team counts and total at all times. A full breakdown per role sits below the grid.
 - **Undo and clear.** Remove the last role added, or empty the deck and start over.
+- **With or without names.** Choose at the start: deal name by name, or play without names exactly as the app always worked.
+- **Player names.** Roles are dealt name by name in seating order, and the names are remembered on the phone for next time.
+- **Narrator's list.** With names, the deal ends with a list of who got which role, behind a confirmation step, with copy and share buttons.
 - **Deck kept between hands.** After a deal, reshuffle the same deck in one tap. The deck is also remembered on the phone, so it's still there next time the page is opened.
 - **Survives a refresh.** If the page reloads mid-deal, it picks up at the same player, with their role hidden.
 - **One role at a time.** Only one role is on screen, and only after the player taps.
 - **Role cards.** Each role has its own emoji, on a red card for Mafia roles and a blue card for Citizen roles.
 - **Cancel guard.** Cancelling a game in progress asks for confirmation first.
-- **No install and no account.** It is one static HTML file plus a font. The deck is saved only in the phone's browser, and nothing is sent anywhere.
+- **No install and no account.** It is one static HTML file plus a font. The deck, names and last list are saved only in the phone's browser, and nothing is sent anywhere.
 
 ## Supported scenarios
 

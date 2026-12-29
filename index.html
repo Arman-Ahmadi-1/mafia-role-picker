@@ -66,6 +66,27 @@
       color: white;
     }
 
+    .reset-btn {
+      background: rgba(255,255,255,0.08);
+      color: #aaa;
+      font-size: 14px;
+      padding: 10px;
+      width: 60%;
+      margin: 45px auto 20px auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: none;
+    }
+
+    .top-link {
+      margin: 0 auto 4px;
+      width: auto;
+      padding: 10px 18px;
+      color: #ffd700;
+      border-color: rgba(255, 215, 0, 0.35);
+    }
+
     .reveal-btn {
       background: linear-gradient(135deg, #ffd700, #b8860b);
       color: #111;
@@ -78,17 +99,41 @@
       box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
     }
 
-    .reset-btn {
-      background: rgba(255,255,255,0.08);
-      color: #aaa;
-      font-size: 14px;
-      padding: 10px;
-      width: 60%;
-      margin: 45px auto 20px auto;
-      display: block;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.15);
-      box-shadow: none;
+    /* Choosing names or no names */
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 14px 0;
+      padding: 18px 16px;
+      text-align: center;
+      color: white;
+      border: 2px solid rgba(255, 215, 0, 0.5);
+      background: linear-gradient(145deg, #2a1d05, #120c02);
+    }
+
+    .mode-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffd700;
+    }
+
+    .mode-desc {
+      font-size: 15px;
+      font-weight: normal;
+      color: #ddd;
+      line-height: 1.7;
+    }
+
+    .top-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .top-links .top-link {
+      margin: 0;
     }
 
     .card {
@@ -244,7 +289,104 @@
       margin: 0;
     }
 
+    /* Player names */
+    .name-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .seat-no {
+      flex: none;
+      width: 28px;
+      text-align: center;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .name-input {
+      flex: 1;
+      min-width: 0;
+      font-family: inherit;
+      font-size: 18px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(0,0,0,0.35);
+      color: white;
+    }
+
+    .name-input:focus {
+      outline: 2px solid #d4af37;
+      border-color: transparent;
+    }
+
+    .name-input.invalid {
+      border-color: #ff4d4d;
+      outline-color: #ff4d4d;
+    }
+
+    .error-text {
+      text-align: center;
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
     /* Game screen */
+    .progress {
+      text-align: center;
+      font-size: 18px;
+      color: #f1c40f;
+      margin-top: 10px;
+    }
+
+    .turn {
+      text-align: center;
+    }
+
+    .turn-name {
+      margin-top: 8px;
+      font-size: 38px;
+      font-weight: 800;
+      color: #ffd700;
+      overflow-wrap: anywhere;
+    }
+
+    .card-back {
+      min-height: 300px;
+      margin: 18px 0 25px;
+      padding: 25px;
+      border-radius: 24px;
+      border: 2px solid #d4af37;
+      background:
+        repeating-linear-gradient(45deg, rgba(212,175,55,0.09) 0 12px, transparent 12px 24px),
+        radial-gradient(circle at center, #3a2a08, #120c02 75%);
+      color: #ffd700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.35);
+    }
+
+    .card-back-icon {
+      font-size: 90px;
+      line-height: 1;
+    }
+
+    .card-back-text {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
     .role-card {
       min-height: 300px;
       border-radius: 24px;
@@ -273,6 +415,14 @@
       border-color: #1f6feb;
     }
 
+    .role-player {
+      font-size: 20px;
+      font-weight: bold;
+      opacity: 0.85;
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+
     .role-icon {
       font-size: 60px;
       margin-bottom: 15px;
@@ -289,19 +439,50 @@
       opacity: 0.9;
     }
 
-    .progress {
-      text-align: center;
-      font-size: 18px;
-      color: #f1c40f;
-      margin-top: 10px;
-    }
-
     .end-card {
       text-align: center;
     }
 
     .end-icon {
       font-size: 56px;
+    }
+
+    /* Narrator's list */
+    .role-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+    }
+
+    .role-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      margin: 6px 0;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.3);
+      border-inline-start: 5px solid #1f6feb;
+      font-size: 18px;
+    }
+
+    .role-list li.mafia {
+      border-inline-start-color: #b30000;
+    }
+
+    .role-list .seat {
+      color: #aaa;
+      min-width: 22px;
+    }
+
+    .role-list .player {
+      flex: 1;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    .role-list .role {
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -310,7 +491,30 @@
 
   <h1>🎭 تقسیم نقش مافیا</h1>
 
-  <div id="setup-screen">
+  <!-- 0. With names or without -->
+  <div id="mode-screen" hidden>
+    <div class="card">
+      <h2>این دست را چطور بازی می&zwnj;کنید؟</h2>
+
+      <button class="mode-btn" onclick="chooseMode('names')">
+        <span class="mode-title">📝 با اسم بازیکن&zwnj;ها</span>
+        <span class="mode-desc">بعد از ساختن دک، اسم بازیکن&zwnj;ها را وارد می&zwnj;کنی. نقش&zwnj;ها اسم به اسم تقسیم می&zwnj;شوند و در پایان، فهرست نقش&zwnj;ها را داری.</span>
+      </button>
+
+      <button class="mode-btn" onclick="chooseMode('quick')">
+        <span class="mode-title">⚡ بدون اسم</span>
+        <span class="mode-desc">مثل قبل: هر بازیکن دکمه را می&zwnj;زند و نقش خودش را می&zwnj;بیند.</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 1. Build the deck -->
+  <div id="setup-screen" hidden>
+    <div class="top-links">
+      <button class="reset-btn top-link" id="mode-btn" onclick="showView('mode')"></button>
+      <button class="reset-btn top-link" id="last-list-btn" onclick="openList()" hidden>📋 فهرست نقش&zwnj;های دست قبل</button>
+    </div>
+
     <div class="card">
       <h2>ساختن دک</h2>
       <p class="small-text">
@@ -351,14 +555,45 @@
         <span class="mafia-total" id="bar-mafia">مافیا: ۰</span>
         <span class="grand-total" id="bar-total">کل بازیکن&zwnj;ها: ۰</span>
       </div>
-      <button class="danger-btn" id="start-btn" onclick="startGame()">بر زدن و شروع بازی</button>
+      <button class="danger-btn" id="start-btn" onclick="startFromSetup()">شروع بازی</button>
     </div>
   </div>
 
+  <!-- 2. Player names -->
+  <div id="players-screen" hidden>
+    <div class="card">
+      <h2>اسم بازیکن&zwnj;ها</h2>
+      <p class="small-text">
+        اسم&zwnj;ها را به ترتیب نشستن بنویس. نقش&zwnj;ها به همین ترتیب یکی&zwnj;یکی تقسیم می&zwnj;شوند.
+        اسم&zwnj;ها روی این گوشی برای دست بعد می&zwnj;مانند.
+      </p>
+
+      <ol class="name-list" id="name-list"></ol>
+      <p class="error-text" id="names-error" hidden></p>
+
+      <button class="danger-btn" onclick="startWithNames()">بر زدن و شروع بازی</button>
+    </div>
+
+    <button class="reset-btn" onclick="clearNames()">پاک کردن اسم&zwnj;ها</button>
+    <button class="reset-btn" style="margin-top: 0;" onclick="backToSetup()">بازگشت به دک</button>
+  </div>
+
+  <!-- 3. Dealing -->
   <div id="game-screen" hidden>
     <p class="progress" id="progress"></p>
 
-    <div class="card" id="hidden-message">
+    <!-- With names: the player's name and a card to tap -->
+    <div class="turn" id="turn" hidden>
+      <div class="turn-name" id="turn-name"></div>
+    </div>
+
+    <button class="card-back" id="card-back" onclick="revealRole()" aria-label="نمایش نقش من" hidden>
+      <span class="card-back-icon">🎭</span>
+      <span class="card-back-text">وقتی آماده&zwnj;ای، روی کارت بزن</span>
+    </button>
+
+    <!-- Without names: the original reveal button -->
+    <div class="card" id="hidden-message" hidden>
       <p class="small-text">
         بازیکن عزیز، وقتی آماده&zwnj;ای نقش خودت را ببینی، دکمه بزرگ زیر را بزن.
       </p>
@@ -367,6 +602,7 @@
 
     <div id="role-message" hidden>
       <div id="role-card" class="role-card">
+        <div class="role-player" id="role-player"></div>
         <div class="role-icon" id="role-icon"></div>
         <div class="role-title" id="role-display"></div>
         <div class="role-team" id="role-team"></div>
@@ -378,12 +614,28 @@
     <div class="card end-card" id="end-message" hidden>
       <div class="end-icon">✅</div>
       <h2>همه نقش&zwnj;ها تقسیم شدند</h2>
-      <p class="small-text">دک برای دست بعد نگه داشته شد.</p>
-      <button class="danger-btn" onclick="startGame()">بر زدن دوباره و دست بعد</button>
-      <button class="main-btn" onclick="backToSetup()">ویرایش دک</button>
+      <p class="small-text" id="end-note"></p>
+      <button class="main-btn" id="end-list-btn" onclick="openList()">📋 فهرست نقش&zwnj;ها (فقط گرداننده)</button>
+      <button class="danger-btn" onclick="replay()">بر زدن دوباره و دست بعد</button>
+      <button class="reset-btn" style="margin-top: 20px;" onclick="backToSetup()">ویرایش دک</button>
     </div>
 
     <button class="reset-btn" id="cancel-btn" onclick="cancelGame()">لغو بازی و بازگشت به دک</button>
+  </div>
+
+  <!-- 4. Narrator's list of who got which role -->
+  <div id="list-screen" hidden>
+    <div class="card">
+      <h2>📋 فهرست نقش&zwnj;ها</h2>
+      <p class="small-text" id="list-time"></p>
+      <ol class="role-list" id="role-list"></ol>
+
+      <div class="deck-actions">
+        <button class="main-btn" id="copy-btn" onclick="copyList()">کپی</button>
+        <button class="main-btn" id="share-btn" onclick="shareList()">اشتراک&zwnj;گذاری</button>
+      </div>
+      <button class="danger-btn" onclick="closeList()">مخفی کن و برگرد</button>
+    </div>
   </div>
 
 <script>
@@ -430,11 +682,19 @@
 
   const ROLE_BY_NAME = Object.fromEntries(ROLES.map(role => [role.name, role]));
   const STORAGE_KEY = "mafia-role-picker:v1";
+  const VIEWS = ["mode", "setup", "players", "game", "list"];
 
+  let mode = null;      // "names" or "quick" (no names), chosen when the app opens
   let deck = [];        // role names, in the order they were added
-  let game = null;      // { order: [role names], index: number, finished: boolean }
+  let roster = [];      // player names saved on this phone, in seating order
+  let game = null;      // deal in progress: { order, names, index, finished }
+  let lastDeal = null;  // last finished deal, for the narrator's list: { order, names, time }
+  let view = "setup";   // which screen is showing
+  let listReturnView = "setup";
   let revealed = false; // is the current player's role on screen?
   const tiles = {};     // role name -> its elements on the setup screen
+
+  // In a deal, order[i] is the role of player i. names is null in quick mode (no names).
 
   const el = id => document.getElementById(id);
 
@@ -442,14 +702,30 @@
     return num.toString().replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
   }
 
-  // ---- Saving on this phone, so the deck and a game in progress survive a refresh ----
+  function playerLabel(deal, i) {
+    return deal.names ? deal.names[i] : `بازیکن ${toPersianNumber(i + 1)}`;
+  }
+
+  // ---- Saving on this phone ----
 
   function save() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ deck, game }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ deck, roster, game, lastDeal }));
     } catch (e) {
       // Private browsing or storage turned off: the app still works, it just won't remember.
     }
+  }
+
+  function readDeal(saved) {
+    if (!saved || !Array.isArray(saved.order) || saved.order.length === 0) return null;
+    if (!saved.order.every(name => ROLE_BY_NAME[name])) return null;
+
+    const names = saved.names == null ? null : saved.names;
+    if (names !== null && !(Array.isArray(names) && names.length === saved.order.length &&
+        names.every(name => typeof name === "string"))) {
+      return null;
+    }
+    return { order: saved.order, names };
   }
 
   function load() {
@@ -461,23 +737,40 @@
         deck = data.deck.filter(name => ROLE_BY_NAME[name]);
       }
 
-      const saved = data.game;
-      if (saved && Array.isArray(saved.order) && saved.order.length > 0 &&
-          saved.order.every(name => ROLE_BY_NAME[name])) {
-        const index = Number.isInteger(saved.index) ? saved.index : 0;
+      if (Array.isArray(data.roster)) {
+        roster = data.roster.map(name => (typeof name === "string" ? name : ""));
+      }
+
+      const savedGame = readDeal(data.game);
+      if (savedGame) {
+        const index = Number.isInteger(data.game.index) ? data.game.index : 0;
         game = {
-          order: saved.order,
-          index: Math.min(Math.max(index, 0), saved.order.length - 1),
-          finished: saved.finished === true,
+          ...savedGame,
+          index: Math.min(Math.max(index, 0), savedGame.order.length - 1),
+          finished: data.game.finished === true,
         };
+      }
+
+      const savedLast = readDeal(data.lastDeal);
+      if (savedLast) {
+        lastDeal = { ...savedLast, time: Number(data.lastDeal.time) || Date.now() };
       }
     } catch (e) {
       deck = [];
+      roster = [];
       game = null;
+      lastDeal = null;
     }
   }
 
-  // ---- Setup screen ----
+  // ---- 0. With names or without ----
+
+  function chooseMode(chosen) {
+    mode = chosen;
+    showView("setup");
+  }
+
+  // ---- 1. Build the deck ----
 
   function buildRoleGrids() {
     for (const role of ROLES) {
@@ -577,9 +870,104 @@
     el("clear-btn").disabled = deck.length === 0;
   }
 
-  // ---- Dealing ----
+  function startFromSetup() {
+    if (mode === "names") goToPlayers();
+    else startGame(null);
+  }
 
-  function startGame() {
+  // ---- 2. Player names ----
+
+  function goToPlayers() {
+    if (deck.length === 0) return;
+    showView("players");
+  }
+
+  function buildNameInputs() {
+    while (roster.length < deck.length) roster.push("");
+
+    const list = el("name-list");
+    list.innerHTML = "";
+    el("names-error").hidden = true;
+
+    for (let i = 0; i < deck.length; i++) {
+      const row = document.createElement("li");
+      row.className = "name-row";
+
+      const seat = document.createElement("span");
+      seat.className = "seat-no";
+      seat.textContent = toPersianNumber(i + 1);
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "name-input";
+      input.maxLength = 30;
+      input.autocomplete = "off";
+      input.placeholder = `بازیکن ${toPersianNumber(i + 1)}`;
+      input.setAttribute("aria-label", `اسم بازیکن ${toPersianNumber(i + 1)}`);
+      input.setAttribute("enterkeyhint", i === deck.length - 1 ? "done" : "next");
+      input.value = roster[i];
+
+      input.addEventListener("input", () => {
+        roster[i] = input.value;
+        input.classList.remove("invalid");
+        save();
+      });
+
+      input.addEventListener("keydown", event => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        const next = list.querySelectorAll(".name-input")[i + 1];
+        if (next) next.focus();
+        else input.blur();
+      });
+
+      row.append(seat, input);
+      list.append(row);
+    }
+  }
+
+  function showNameError(input, message) {
+    el("names-error").textContent = message;
+    el("names-error").hidden = false;
+    input.classList.add("invalid");
+    input.focus();
+  }
+
+  function startWithNames() {
+    const inputs = [...el("name-list").querySelectorAll(".name-input")];
+    const names = inputs.map(input => input.value.trim());
+    inputs.forEach(input => input.classList.remove("invalid"));
+
+    const empty = names.indexOf("");
+    if (empty !== -1) {
+      showNameError(inputs[empty], `اسم بازیکن ${toPersianNumber(empty + 1)} خالی است.`);
+      return;
+    }
+
+    const seen = new Set();
+    for (let i = 0; i < names.length; i++) {
+      if (seen.has(names[i])) {
+        showNameError(inputs[i], `اسم «${names[i]}» دو بار آمده است.`);
+        return;
+      }
+      seen.add(names[i]);
+    }
+
+    // Keep names saved beyond this game's player count, for a bigger game later.
+    roster = names.concat(roster.slice(names.length));
+    startGame(names);
+  }
+
+  function clearNames() {
+    if (!confirm("همه اسم\u200cهای ذخیره\u200cشده پاک شوند؟")) return;
+    roster = [];
+    save();
+    buildNameInputs();
+  }
+
+  // ---- 3. Dealing ----
+
+  function startGame(names) {
     if (deck.length === 0) return;
 
     const order = [...deck];
@@ -588,11 +976,19 @@
       [order[i], order[j]] = [order[j], order[i]];
     }
 
-    game = { order, index: 0, finished: false };
+    game = { order, names, index: 0, finished: false };
     revealed = false;
     save();
-    render();
-    window.scrollTo(0, 0);
+    showView("game");
+  }
+
+  function replay() {
+    const names = game ? game.names : null;
+    if (names && names.length !== deck.length) {
+      goToPlayers();
+      return;
+    }
+    startGame(names);
   }
 
   function revealRole() {
@@ -605,6 +1001,9 @@
 
     if (game.index >= game.order.length - 1) {
       game.finished = true;
+      if (game.names) {
+        lastDeal = { order: game.order, names: game.names, time: Date.now() };
+      }
     } else {
       game.index++;
     }
@@ -623,37 +1022,187 @@
     game = null;
     revealed = false;
     save();
-    render();
-    window.scrollTo(0, 0);
+    showView("setup");
+  }
+
+  // ---- 4. Narrator's list ----
+
+  function openList() {
+    if (!lastDeal) return;
+    if (!confirm("این فهرست فقط برای گرداننده است. نمایش داده شود؟")) return;
+    listReturnView = view;
+    showView("list");
+  }
+
+  function closeList() {
+    showView(listReturnView);
+  }
+
+  function formatTime(time) {
+    try {
+      return new Date(time).toLocaleString("fa-IR", { dateStyle: "medium", timeStyle: "short" });
+    } catch (e) {
+      return new Date(time).toLocaleString("fa-IR");
+    }
+  }
+
+  function buildList() {
+    const list = el("role-list");
+    list.innerHTML = "";
+
+    lastDeal.order.forEach((name, i) => {
+      const role = ROLE_BY_NAME[name];
+      const item = document.createElement("li");
+      item.className = role.team;
+
+      if (lastDeal.names) {
+        const seat = document.createElement("span");
+        seat.className = "seat";
+        seat.textContent = toPersianNumber(i + 1);
+        item.append(seat);
+      }
+
+      const player = document.createElement("span");
+      player.className = "player";
+      player.textContent = playerLabel(lastDeal, i);
+
+      const roleText = document.createElement("span");
+      roleText.className = "role";
+      roleText.textContent = `${role.emoji} ${role.name}`;
+
+      item.append(player, roleText);
+      list.append(item);
+    });
+
+    el("list-time").textContent = formatTime(lastDeal.time);
+    el("share-btn").hidden = typeof navigator.share !== "function";
+  }
+
+  function listText() {
+    let citizens = 0;
+    let mafias = 0;
+    const lines = [`🎭 نقش\u200cها — ${formatTime(lastDeal.time)}`, ""];
+
+    lastDeal.order.forEach((name, i) => {
+      const role = ROLE_BY_NAME[name];
+      if (role.team === "citizen") citizens++;
+      else mafias++;
+
+      const who = lastDeal.names
+        ? `${toPersianNumber(i + 1)}. ${lastDeal.names[i]}`
+        : playerLabel(lastDeal, i);
+      lines.push(`${who}: ${role.name} ${role.emoji}`);
+    });
+
+    lines.push("", `شهروند: ${toPersianNumber(citizens)} · مافیا: ${toPersianNumber(mafias)}`);
+    return lines.join("\n");
+  }
+
+  function flashButton(button, text) {
+    if (!button.dataset.label) button.dataset.label = button.textContent;
+    button.textContent = text;
+    clearTimeout(button.flashTimer);
+    button.flashTimer = setTimeout(() => {
+      button.textContent = button.dataset.label;
+    }, 1800);
+  }
+
+  async function copyList() {
+    const text = listText();
+    let copied = false;
+
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch (e) {
+      // Older browsers and some in-app browsers: copy through a hidden text box.
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch (e2) {
+        copied = false;
+      }
+      area.remove();
+    }
+
+    flashButton(el("copy-btn"), copied ? "کپی شد ✓" : "کپی نشد");
+  }
+
+  function shareList() {
+    if (typeof navigator.share !== "function") return;
+    navigator.share({ text: listText() }).catch(() => {});
   }
 
   // ---- Drawing the current screen ----
 
-  function render() {
-    const inGame = game !== null;
-    el("setup-screen").hidden = inGame;
-    el("game-screen").hidden = !inGame;
-    updateDeck();
+  function showView(name) {
+    view = name;
+    if (name === "players") buildNameInputs();
+    render();
+    window.scrollTo(0, 0);
+  }
 
-    if (!inGame) return;
+  function render() {
+    if (view === "game" && !game) view = "setup";
+    if (view === "list" && !lastDeal) view = game ? "game" : "setup";
+    if ((view === "setup" || view === "players") && !mode) view = "mode";
+
+    for (const name of VIEWS) {
+      el(`${name}-screen`).hidden = view !== name;
+    }
+
+    updateDeck();
+    el("last-list-btn").hidden = !lastDeal;
+    el("mode-btn").innerText = mode === "names"
+      ? "📝 با اسم بازیکن\u200cها · تغییر"
+      : "⚡ بدون اسم · تغییر";
+
+    if (view === "list") {
+      buildList();
+      return;
+    }
+
+    if (view !== "game") return;
 
     const done = game.finished;
+    const named = game.names !== null;
+
     el("progress").hidden = done;
-    el("hidden-message").hidden = done || revealed;
+    el("turn").hidden = done || revealed || !named;
+    el("card-back").hidden = done || revealed || !named;
+    el("hidden-message").hidden = done || revealed || named;
     el("role-message").hidden = done || !revealed;
     el("end-message").hidden = !done;
+    el("end-list-btn").hidden = !named;
     el("cancel-btn").hidden = done;
 
-    if (done) return;
+    if (done) {
+      el("end-note").innerText = named
+        ? "دک و اسم\u200cها برای دست بعد نگه داشته شد."
+        : "دک برای دست بعد نگه داشته شد.";
+      return;
+    }
 
     el("progress").innerText =
       `بازیکن ${toPersianNumber(game.index + 1)} از ${toPersianNumber(game.order.length)}`;
+
+    if (named) {
+      el("turn-name").textContent = game.names[game.index];
+    }
 
     const isLast = game.index === game.order.length - 1;
     el("next-btn").innerText = isLast ? "مخفی کن و پایان" : "مخفی کن و نفر بعدی";
 
     if (revealed) {
       const role = ROLE_BY_NAME[game.order[game.index]];
+      el("role-player").hidden = !named;
+      el("role-player").textContent = named ? game.names[game.index] : "";
       el("role-display").innerText = role.name;
       el("role-icon").innerText = role.emoji;
 
@@ -669,6 +1218,13 @@
 
   load();
   buildRoleGrids();
+  if (game) {
+    // A deal was in progress when the page closed: carry on in the same mode.
+    mode = game.names ? "names" : "quick";
+    view = "game";
+  } else {
+    view = "mode";
+  }
   render();
 </script>
 
