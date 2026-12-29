@@ -32,7 +32,7 @@ Our group plays with around 10 people, and we used to assign roles with printed 
 - **Undo and clear.** Remove the last role added, or empty the deck and start over.
 - **With or without names.** Choose at the start: deal name by name, or play without names exactly as the app always worked.
 - **Player names.** Roles are dealt name by name in seating order, and the names are remembered on the phone for next time.
-- **Narrator's list.** With names, the deal ends with a list of who got which role, behind a confirmation step, with copy and share buttons.
+- **Narrator's list.** With names, the deal ends with a list of who got which role, behind a confirmation step, with copy and share buttons. It is grouped by team: the Mafia team first, led by the Don or Boss, then the Citizen team, with simple roles at the end of each team.
 - **Deck kept between hands.** After a deal, reshuffle the same deck in one tap. The deck is also remembered on the phone, so it's still there next time the page is opened.
 - **Survives a refresh.** If the page reloads mid-deal, it picks up at the same player, with their role hidden.
 - **One role at a time.** Only one role is on screen, and only after the player taps.

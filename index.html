@@ -470,10 +470,14 @@
       border-inline-start-color: #b30000;
     }
 
-    .role-list .seat {
-      color: #aaa;
-      min-width: 22px;
+    .list-team {
+      text-align: start;
+      margin: 22px 0 8px;
+      font-size: 19px;
     }
+
+    .list-team.citizen { color: #4da3ff; }
+    .list-team.mafia { color: #ff4d4d; }
 
     .role-list .player {
       flex: 1;
@@ -503,7 +507,7 @@
 
       <button class="mode-btn" onclick="chooseMode('quick')">
         <span class="mode-title">⚡ بدون اسم</span>
-        <span class="mode-desc">مثل قبل: هر بازیکن دکمه را می&zwnj;زند و نقش خودش را می&zwnj;بیند.</span>
+        <span class="mode-desc">هر بازیکن دکمه را می&zwnj;زند و نقش خودش را می&zwnj;بیند.</span>
       </button>
     </div>
   </div>
@@ -627,8 +631,7 @@
   <div id="list-screen" hidden>
     <div class="card">
       <h2>📋 فهرست نقش&zwnj;ها</h2>
-      <p class="small-text" id="list-time"></p>
-      <ol class="role-list" id="role-list"></ol>
+      <div id="role-list"></div>
 
       <div class="deck-actions">
         <button class="main-btn" id="copy-btn" onclick="copyList()">کپی</button>
@@ -1038,64 +1041,76 @@
     showView(listReturnView);
   }
 
-  function formatTime(time) {
-    try {
-      return new Date(time).toLocaleString("fa-IR", { dateStyle: "medium", timeStyle: "short" });
-    } catch (e) {
-      return new Date(time).toLocaleString("fa-IR");
-    }
+  // Mafia leaders come first in their team, simple citizens and simple mafias last.
+  const LEADER_ROLES = ["دن مافیا", "رئیس مافیا"];
+  const SIMPLE_ROLES = ["شهروند ساده", "مافیا ساده"];
+
+  function listRank(roleName) {
+    if (LEADER_ROLES.includes(roleName)) return 0;
+    if (SIMPLE_ROLES.includes(roleName)) return 2;
+    return 1;
+  }
+
+  // The last deal grouped by team, mafia first. Within a group, players keep seating order.
+  function listGroups() {
+    const players = lastDeal.order.map((roleName, i) => ({
+      player: playerLabel(lastDeal, i),
+      role: ROLE_BY_NAME[roleName],
+      seat: i,
+    }));
+
+    const byRank = (a, b) => listRank(a.role.name) - listRank(b.role.name) || a.seat - b.seat;
+
+    return [
+      { team: "mafia", title: "تیم مافیا", players: players.filter(p => p.role.team === "mafia").sort(byRank) },
+      { team: "citizen", title: "تیم شهروند", players: players.filter(p => p.role.team === "citizen").sort(byRank) },
+    ].filter(group => group.players.length > 0);
   }
 
   function buildList() {
     const list = el("role-list");
     list.innerHTML = "";
 
-    lastDeal.order.forEach((name, i) => {
-      const role = ROLE_BY_NAME[name];
-      const item = document.createElement("li");
-      item.className = role.team;
+    for (const group of listGroups()) {
+      const heading = document.createElement("h3");
+      heading.className = `list-team ${group.team}`;
+      heading.textContent = `${group.title} (${toPersianNumber(group.players.length)})`;
 
-      if (lastDeal.names) {
-        const seat = document.createElement("span");
-        seat.className = "seat";
-        seat.textContent = toPersianNumber(i + 1);
-        item.append(seat);
+      const items = document.createElement("ol");
+      items.className = "role-list";
+
+      for (const p of group.players) {
+        const item = document.createElement("li");
+        item.className = p.role.team;
+
+        const player = document.createElement("span");
+        player.className = "player";
+        player.textContent = p.player;
+
+        const roleText = document.createElement("span");
+        roleText.className = "role";
+        roleText.textContent = `${p.role.emoji} ${p.role.name}`;
+
+        item.append(player, roleText);
+        items.append(item);
       }
 
-      const player = document.createElement("span");
-      player.className = "player";
-      player.textContent = playerLabel(lastDeal, i);
+      list.append(heading, items);
+    }
 
-      const roleText = document.createElement("span");
-      roleText.className = "role";
-      roleText.textContent = `${role.emoji} ${role.name}`;
-
-      item.append(player, roleText);
-      list.append(item);
-    });
-
-    el("list-time").textContent = formatTime(lastDeal.time);
     el("share-btn").hidden = typeof navigator.share !== "function";
   }
 
   function listText() {
-    let citizens = 0;
-    let mafias = 0;
-    const lines = [`🎭 نقش\u200cها — ${formatTime(lastDeal.time)}`, ""];
-
-    lastDeal.order.forEach((name, i) => {
-      const role = ROLE_BY_NAME[name];
-      if (role.team === "citizen") citizens++;
-      else mafias++;
-
-      const who = lastDeal.names
-        ? `${toPersianNumber(i + 1)}. ${lastDeal.names[i]}`
-        : playerLabel(lastDeal, i);
-      lines.push(`${who}: ${role.name} ${role.emoji}`);
+    const sections = listGroups().map(group => {
+      const lines = [`${group.title} (${toPersianNumber(group.players.length)}):`];
+      for (const p of group.players) {
+        lines.push(`${p.player}: ${p.role.name} ${p.role.emoji}`);
+      }
+      return lines.join("\n");
     });
 
-    lines.push("", `شهروند: ${toPersianNumber(citizens)} · مافیا: ${toPersianNumber(mafias)}`);
-    return lines.join("\n");
+    return `🎭 فهرست نقش\u200cها\n\n${sections.join("\n\n")}`;
   }
 
   function flashButton(button, text) {
